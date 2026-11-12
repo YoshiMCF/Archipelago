@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 import math
-from rule_builder.rules import Has, HasFromList, And, Rule
+from rule_builder.rules import Has, HasFromList, HasFromListUnique, And, Rule
 from .data.item_data import item_data
 from .data.derived_data import ability_items
 from .data.location_data import static_location_data, BattleTechStaticLocationType
@@ -78,7 +78,7 @@ def get_ability_requirement_rule(mission_index: int) -> Rule:
         if len(ability_item_names) >= ability_item_count:
             break
     ability_item_count = min(ability_item_count, len(ability_item_names))
-    return HasFromList(*ability_item_names, count=ability_item_count)
+    return HasFromListUnique(*ability_item_names, count=ability_item_count)
 
 
 def set_all_location_rules(world: BattleTechWorld) -> None:

@@ -94,10 +94,13 @@ def create_all_items(world: BattleTechWorld) -> None:
                 item_pool.append(copy(bt_item))
         elif constants.FIRST_ABILITY_OPTION_ITEM_ID <= item.item_id and \
                 item.item_id < constants.LAST_ABILITY_OPTION_ITEM_ID:
+            item_count = item.count
+            assert item_count is not None
             if is_item_precollected(world, item.item_id):
                 world.push_precollected(bt_item)
-            else:
-                item_pool.append(bt_item)
+                item_count -= 1
+            for _ in range(item_count):
+                item_pool.append(copy(bt_item))
         elif item.count is not None:
             for _ in range(item.count):
                 item_pool.append(copy(bt_item))
