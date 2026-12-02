@@ -1,10 +1,12 @@
 from collections.abc import Mapping
 from typing import Any
+from BaseClasses import MultiWorld
 from worlds.AutoWorld import World
 from . import items, locations, regions, rules, web_world
 from .options import BattleTechOptions
 from .data import constants
-from .data.derived_data import location_names_to_ids, item_names_to_ids
+from .data.derived_data import location_names_to_ids, item_names_to_ids, weighted_filler_items
+from .random_bag import RandomBag
 
 # The world class is the heart and soul of an apworld implementation.
 # It holds all the data and functions required to build the world and submit it to the multiworld generator.
@@ -30,6 +32,12 @@ class BattleTechWorld(World):
     item_name_to_id = item_names_to_ids
     origin_region_name = constants.STARTING_REGION
 
+    filler_items: RandomBag[str]
+
+    def __init__(self, multiworld: MultiWorld, player: int) -> None:
+        super().__init__(multiworld, player)
+        self.filler_items = RandomBag([x.item_name for x in weighted_filler_items], self.random)
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_locations(self)
@@ -44,7 +52,7 @@ class BattleTechWorld(World):
         return items.create_item(self, name)
 
     def get_filler_item_name(self) -> str:
-        return items.get_random_filler_item_name(self)
+        return self.filler_items.take()
 
     def fill_slot_data(self) -> Mapping[str, Any]:
         return self.options.as_dict(

@@ -4,7 +4,6 @@ from copy import copy
 import math
 from BaseClasses import Item, ItemClassification
 from .data import constants
-from .data.derived_data import weighted_filler_items
 from .data.item_data import item_data, BattleTechItemDatum
 if TYPE_CHECKING:
     from .world import BattleTechWorld
@@ -45,11 +44,6 @@ def get_tonnage_item_count(item: BattleTechItemDatum, world: BattleTechWorld) ->
     result = math.ceil((ending_value - starting_value) / increment)
     assert result >= 0, f"Item {item} must have starting value >= {ending_value}"
     return result
-
-
-def get_random_filler_item_name(world: BattleTechWorld) -> str:
-    return weighted_filler_items[world.random.randint(0, len(weighted_filler_items)-1)].item_name
-    #TODO do random without repeats instead of pure random
 
 
 def create_item(world: BattleTechWorld, name: str) -> BattleTechItem:
