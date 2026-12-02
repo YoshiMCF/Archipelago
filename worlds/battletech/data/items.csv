@@ -1,9 +1,9 @@
 item_id,item_name,item_classification,filler_weight,min_option_value,default_option_value,max_option_value,count,tag,notes
-1,Progressive mech slot 1 tonnage,progression,,45,55,100,,,Shadowhawk (55)
-2,Progressive mech slot 2 tonnage,progression,,45,45,100,,,Blackjack (45) or Vindicator (45)
-3,Progressive mech slot 3 tonnage,progression,,30,30,100,,,Spider (30)
-4,Progressive mech slot 4 tonnage,progression,,20,20,100,,,Locust (20)
-5,Progressive lance tonnage,progression,,140,150,400,,,
+1,Mech slot 1 tonnage,progression,,45,55,100,,,Shadowhawk (55)
+2,Mech slot 2 tonnage,progression,,45,45,100,,,Blackjack (45) or Vindicator (45)
+3,Mech slot 3 tonnage,progression,,30,30,100,,,Spider (30)
+4,Mech slot 4 tonnage,progression,,20,20,100,,,Locust (20)
+5,Lance tonnage,progression,,140,150,400,,,
 ,,,,,,,,,
 100,Cash,filler,1,250000,1000000,10000000,,,
 101,Pilot XP,filler,2,100,5000,50000,,,
@@ -33,15 +33,17 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 ,,,,,,,,,
 400,Morale,useful,,1,2,10,3,,
 401,High spirits,filler,1,5,30,60,,,"days, for one pilot"
-402,Progressive tech points,useful,,1,3,5,7,,
-403,Progressive mech bays,useful,,,,,2,,
-404,Progressive med points,useful,,1,2,5,5,,
-405,Progressive pilot berths,useful,,,,,2,,
-406,Progressive training module XP per day,filler,1,10,50,1000,,,
-407,Progressive training module max XP,filler,1,10000,50000,100000,,,
-408,Progressive recreation room,useful,,,,,8,,
-409,Progressive Argo drive speed,useful,,10,20,50,4,,
-410,Black market access,useful,,,,,3,,Disable normal black market access event. Disable chance to lose access
+402,Tech points,useful,,1,3,5,7,,
+403,Mech bays,useful,,,,,2,,
+404,Med points,useful,,1,2,5,5,,
+405,Pilot berths,useful,,,,,2,,
+406,Training module XP per day,filler,1,10,50,1000,,,
+407,Training module max XP,filler,1,10000,50000,100000,,,
+408,Recreation room,useful,,,,,8,,
+409,Argo drive speed,useful,,10,20,50,4,,
+410,Black market access,useful,,,,,3,,Disable normal black market access event. Disable chance to lose access. Additional copies add a discount.
+411,Shop discount,useful,,,,,5,,
+412,AP shop discount,useful,,,,,5,,
 ,,,,,,,,,
 500,Jump jets,progression,,0,0,1,1,basic_ability,
 501,Precision shot,progression,,0,1,1,4,basic_ability,Additional copies reduce cost
@@ -55,9 +57,8 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 509,Sensor lock,progression,,0,1,1,3,primary_skill,Additional copies increase efficiency
 510,Master tactician,progression,,0,0,1,1,master_skill,
 ,,,,,,,,,
-,,,,,,,,,
-600,Progressive cover damage reduction,useful,,,,,3,,
-601,Progressive guarded damage reduction,useful,,,,,3,,
-602,Progressive resolve per kill,useful,,,,,3,,
-603,Progressive ammo bin capacity multiplier,useful,,,,,4,,
+600,Cover damage reduction,useful,,,,,3,,
+601,Guarded damage reduction,useful,,,,,3,,
+602,Resolve per kill,useful,,,,,3,,
+603,Ammo bin capacity,useful,,,,,4,,
 ,CASE,useful,,,,,,,TODO case per location?
