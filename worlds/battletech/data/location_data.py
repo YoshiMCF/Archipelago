@@ -45,6 +45,7 @@ class BattleTechDynamicLocationType(enum.Enum):
     SHOP = enum.auto()
     OBJECTIVES = enum.auto()
     CONTRACT = enum.auto()
+    RARE_CONTRACT = enum.auto()
 
     @staticmethod
     def from_string(string: str) -> BattleTechDynamicLocationType:
@@ -57,6 +58,8 @@ class BattleTechDynamicLocationType(enum.Enum):
                 return BattleTechDynamicLocationType.OBJECTIVES
             case "contract":
                 return BattleTechDynamicLocationType.CONTRACT
+            case "rare_contract":
+                return BattleTechDynamicLocationType.RARE_CONTRACT
         assert False, f"Invalid BattleTechDynamicLocationType {string}"
 
 
@@ -64,17 +67,16 @@ class BattleTechLocationDatum:
     """Common data from either static or dynamic locations"""
     location_id: int
     location_name: str
-    region: str
+    region: str | None
 
-    def __init__(self, location_id: int, location_name: str, region: str):
+    def __init__(self, location_id: int, location_name: str, region: str | None):
         self.location_id = location_id
         self.location_name = location_name
-        self.region = region if region else constants.STARTING_REGION
+        self.region = region
 
     def validate(self) -> None:
         assert self.location_id
         assert self.location_name, f"Location with id {self.location_id} has no name"
-        assert self.region
 
     def __str__(self) -> str:
         return str(self.__dict__)
@@ -84,7 +86,7 @@ class BattleTechStaticLocationDatum(BattleTechLocationDatum):
     location_id: int
     location_name: str
     location_type: BattleTechStaticLocationType
-    region: str
+    region: str # Overrides type of super class
     unlocks_region: str | None
     difficulty: int | None
 
@@ -97,6 +99,7 @@ class BattleTechStaticLocationDatum(BattleTechLocationDatum):
     def validate(self) -> None:
         super().validate()
         assert self.location_type, f"Location with id {self.location_id} has no type"
+        assert self.region, f"Location with id {self.location_id} has no region"
         if self.location_type != BattleTechStaticLocationType.EVENT:
             assert self.unlocks_region is None
         if self.location_type in {BattleTechStaticLocationType.STORY, BattleTechStaticLocationType.EVENT}:
@@ -109,22 +112,27 @@ class BattleTechStaticLocationDatum(BattleTechLocationDatum):
 class BattleTechDynamicLocationDatum(BattleTechLocationDatum):
     """A row from dynamic_location_data.csv"""
     location_type: BattleTechDynamicLocationType
+    count: int
 
-    def __init__(self, location_id: int, location_name: str, location_type: BattleTechDynamicLocationType, region: str):
+    def __init__(self, location_id: int, location_name: str, location_type: BattleTechDynamicLocationType,
+                 region: str | None, count: int):
         super().__init__(location_id, location_name, region)
         self.location_type = location_type
+        self.count = count
 
     @classmethod
     def from_csv(cls, row: dict[str, str]) -> BattleTechDynamicLocationDatum:
         location_id = int(row["location_id"])
         location_name = row["location_name"]
         location_type = BattleTechDynamicLocationType.from_string(row["location_type"])
-        region = row["region"]
-        return cls(location_id, location_name, location_type, region)
+        region = empty_str_to_none(row["region"])
+        count = int(row["count"])
+        return cls(location_id, location_name, location_type, region, count)
 
     def validate(self) -> None:
         super().validate()
         assert self.location_type, f"Location with id {self.location_id} has no type"
+        assert self.count > 0, f"Location with id {self.location_id} has no count"
 
 
 static_location_data: list[BattleTechStaticLocationDatum] = []
@@ -148,11 +156,11 @@ def init_locations() -> None:
             assert static_location.location_name not in location_names
             location_names.add(static_location.location_name)
 
-            assert static_location.region in region_names, \
+            assert static_location.region in region_names or not static_location.region, \
                     f"Static location {static_location.location_id}: " + \
                     f"Region {static_location.unlocks_region} is not in {region_names}"
             if static_location.unlocks_region:
-                assert static_location.unlocks_region in region_names, \
+                assert static_location.unlocks_region in region_names or not static_location.region, \
                         f"Static location {static_location.location_id}: " + \
                         f"Region unlock {static_location.unlocks_region} is not in {region_names}"
 
@@ -174,7 +182,7 @@ def init_locations() -> None:
             location_names.add(dyn_location.location_name)
 
             if dyn_location.region:
-                assert dyn_location.region in region_names, \
+                assert dyn_location.region in region_names or not dyn_location.region, \
                         f"Dynamic location {dyn_location.location_id}: " + \
                         f"Region {dyn_location.region} is not in {region_names}"
 

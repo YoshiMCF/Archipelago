@@ -6,6 +6,7 @@ from . import items, locations, regions, rules, web_world
 from .options import BattleTechOptions
 from .data import constants
 from .data.derived_data import location_names_to_ids, item_names_to_ids, weighted_filler_items
+from .data.location_data import dynamic_location_data
 from .random_bag import RandomBag
 
 # The world class is the heart and soul of an apworld implementation.
@@ -33,10 +34,14 @@ class BattleTechWorld(World):
     origin_region_name = constants.STARTING_REGION
 
     filler_items: RandomBag[str]
+    contract_ids_to_difficulties: dict[int, int]
+    contract_ids_to_counts: dict[int, int]
 
     def __init__(self, multiworld: MultiWorld, player: int) -> None:
         super().__init__(multiworld, player)
         self.filler_items = RandomBag([x.item_name for x in weighted_filler_items], self.random)
+        self.contract_ids_to_difficulties = locations.map_contract_ids_to_difficulties(self.random)
+        self.contract_ids_to_counts = locations.map_contract_ids_to_counts(self.random)
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
@@ -55,7 +60,7 @@ class BattleTechWorld(World):
         return self.filler_items.take()
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return self.options.as_dict(
+        result = self.options.as_dict(
                 "mech_slot_1_starting_tonnage",
                 "mech_slot_2_starting_tonnage",
                 "mech_slot_3_starting_tonnage",
@@ -74,5 +79,14 @@ class BattleTechWorld(World):
                 "med_points_reward_amount",
                 "xp_per_day_reward_amount",
                 "xp_cap_reward_amount",
-                "argo_drive_speed_multiplier"
-        )
+                "argo_drive_speed_multiplier")
+
+        dyn_location_counts: dict[int, int] = {}
+        for dyn_location_datum in dynamic_location_data:
+            dyn_location_counts[dyn_location_datum.location_id] = dyn_location_datum.count
+        result["dynamic_location_counts"] = dyn_location_counts
+
+        result["contract_difficulties"] = self.contract_ids_to_difficulties
+        result["contract_counts"] = self.contract_ids_to_counts
+
+        return result

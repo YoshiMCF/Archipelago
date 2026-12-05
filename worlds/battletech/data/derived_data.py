@@ -27,16 +27,10 @@ for item in item_data:
 
 
 locations.extend(static_location_data)
-dynamic_location_count = 100
-for dyn_location_index, dyn_location in enumerate(dynamic_location_data):
-    next_dyn_location = dynamic_location_data[dyn_location_index+1] \
-            if dyn_location_index+1 < len(dynamic_location_data) \
-            else None
-    if next_dyn_location:
-        dynamic_location_count = next_dyn_location.location_id - dyn_location.location_id
-    for i in range(dynamic_location_count):
+for dyn_location in dynamic_location_data:
+    for i in range(dyn_location.count):
         locations.append(BattleTechDynamicLocationDatum(dyn_location.location_id + i, \
-                f"{dyn_location.location_name} {i}", dyn_location.location_type, dyn_location.region))
+                f"{dyn_location.location_name} {i}", dyn_location.location_type, dyn_location.region, 1))
 
 for location in locations:
     location_names_to_ids[location.location_name] = location.location_id

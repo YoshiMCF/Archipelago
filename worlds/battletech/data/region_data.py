@@ -2,18 +2,23 @@ from __future__ import annotations
 import csv
 import locale
 from pathlib import Path
+from . import constants
 
 class BattleTechRegionDatum:
     """
     A row from regions.csv
     """
     region_name: str
+    max_difficulty: int # The maximum difficulty available if this region is unlocked, in half-skulls
 
     def __init__(self, row: dict[str, str]):
         self.region_name = row["region_name"]
+        self.max_difficulty = int(row["max_difficulty"])
 
     def validate(self) -> None:
         assert self.region_name
+        assert self.max_difficulty > 0
+        assert self.max_difficulty <= constants.DIFFICULTY_LEVELS
 
     def __str__(self) -> str:
         return str(self.__dict__)
