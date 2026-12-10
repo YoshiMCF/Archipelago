@@ -18,7 +18,7 @@ jobs:
       uses: actions/checkout@v7
       with:
         ref: ${{ inputs.apworld_ref }}
-    - name: Tag APWorld ${{ apworld_ref}} ${{ inputs.apworld_version }}
+    - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       working-directory: ${{ github.workspace }}/Archipelago
       run: |
         git tag -a "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
