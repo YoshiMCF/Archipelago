@@ -86,8 +86,7 @@ def create_all_items(world: BattleTechWorld) -> None:
             tonnage_item_count = get_tonnage_item_count(item, world)
             for _ in range(tonnage_item_count):
                 item_pool.append(copy(bt_item))
-        elif constants.FIRST_ABILITY_OPTION_ITEM_ID <= item.item_id and \
-                item.item_id < constants.LAST_ABILITY_OPTION_ITEM_ID:
+        elif constants.FIRST_ABILITY_OPTION_ITEM_ID <= item.item_id < constants.LAST_ABILITY_OPTION_ITEM_ID:
             item_count = item.count
             assert item_count is not None
             if is_item_precollected(world, item.item_id):
