@@ -13,12 +13,11 @@ on:
 jobs:
   package:
     runs-on: ubuntu-latest
-    secrets: inherit
     steps:
-    - name: Check out apworld ${{ inputs.apworld_version }}
+    - name: Check out apworld ${{ inputs.apworld_ref }}
       uses: actions/checkout@v7
       with:
-        ref: ${{ inputs.apworld_version }}
+        ref: ${{ inputs.apworld_ref }}
     - name: Tag APWorld ${{ apworld_ref}} ${{ inputs.apworld_version }}
       working-directory: ${{ github.workspace }}/Archipelago
       run: |
