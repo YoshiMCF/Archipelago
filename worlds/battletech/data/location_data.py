@@ -104,7 +104,7 @@ class BattleTechStaticLocationDatum(BattleTechLocationDatum):
             assert self.unlocks_region is None
         if self.location_type in {BattleTechStaticLocationType.STORY, BattleTechStaticLocationType.EVENT}:
             assert isinstance(self.difficulty, int)
-            assert 0 <= self.difficulty and self.difficulty <= constants.DIFFICULTY_LEVELS
+            assert 0 <= self.difficulty <= constants.DIFFICULTY_LEVELS
         else:
             assert self.difficulty is None
 

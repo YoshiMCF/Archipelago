@@ -91,8 +91,7 @@ class BattleTechItemDatum:
             assert self.max_option_value is not None, \
                     f"Item with id {self.item_id} has min_option_value but no max_option_value"
 
-        if constants.FIRST_ABILITY_OPTION_ITEM_ID <= self.item_id and \
-                self.item_id <= constants.LAST_ABILITY_OPTION_ITEM_ID:
+        if constants.FIRST_ABILITY_OPTION_ITEM_ID <= self.item_id <= constants.LAST_ABILITY_OPTION_ITEM_ID:
             assert self.tag is not None
         else:
             assert self.tag is None
