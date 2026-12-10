@@ -16,6 +16,7 @@ on:
       - '!.dockerignore'
       - '!.github/workflows/**'
       - '.github/workflows/unittests.yml'
+      - '!worlds/battletech/**'
   pull_request:
     paths:
       - '**'
