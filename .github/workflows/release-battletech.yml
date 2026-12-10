@@ -19,7 +19,6 @@ jobs:
       with:
         ref: ${{ inputs.apworld_ref }}
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
-      working-directory: ${{ github.workspace }}/Archipelago
       run: |
         git tag -a "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
         git push origin "${{ inputs.apworld_version }}"
