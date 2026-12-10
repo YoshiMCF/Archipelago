@@ -12,7 +12,7 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 201,Medium mechs for sale,filler,2,,,,,,
 202,Heavy mechs for sale,filler,2,,,,,,
 203,Assault mechs for sale,filler,1,,,,,,
-204,Royal mechs for sale,filler,1,,,,,,
+204,LosTech mechs for sale,filler,1,,,,,,
 205,Energy weapons for sale,filler,1,,,,,,
 206,Missile weapons for sale,filler,1,,,,,,
 207,Ballistic weapons for sale,filler,1,,,,,,
