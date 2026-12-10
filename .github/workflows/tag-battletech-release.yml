@@ -11,13 +11,17 @@ on:
         type: string
 
 jobs:
-  package:
+  tag:
     runs-on: ubuntu-latest
     steps:
     - name: Check out apworld ${{ inputs.apworld_ref }}
       uses: actions/checkout@v7
       with:
         ref: ${{ inputs.apworld_ref }}
+    - name: Set up credentials
+      run: |
+        git config user.email "git@github.com"
+        git config user.name "${{ github.actor }}"
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       run: |
         git tag -a "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
