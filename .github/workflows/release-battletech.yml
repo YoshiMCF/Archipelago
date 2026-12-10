@@ -1,0 +1,26 @@
+name: Tag BattleTech apworld version
+run-name: Tag BattleTech version started by ${{ github.actor }}
+on:
+  workflow_dispatch:
+    inputs:
+      apworld_ref:
+        required: true
+        type: string
+      apworld_version:
+        required: true
+        type: string
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    secrets: inherit
+    steps:
+    - name: Check out apworld ${{ inputs.apworld_version }}
+      uses: actions/checkout@v7
+      with:
+        ref: ${{ inputs.apworld_version }}
+    - name: Tag APWorld ${{ apworld_ref}} ${{ inputs.apworld_version }}
+      working-directory: ${{ github.workspace }}/Archipelago
+      run: |
+        git tag -a "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
+        git push origin "${{ inputs.apworld_version }}"
