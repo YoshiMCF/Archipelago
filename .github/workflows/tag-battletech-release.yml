@@ -24,5 +24,5 @@ jobs:
         git config user.name "${{ github.actor }}"
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       run: |
-        git tag -a "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
+        git tag -f "${{ inputs.apworld_version }}"
         git push origin "${{ inputs.apworld_version }}"
