@@ -25,6 +25,7 @@ jobs:
         git config user.email "git@github.com"
         git config user.name "${{ github.actor }}"
     - name: Update archipelago.json
+      working-directory: ${{ github.workspace }}/worlds/battletech
       run: |
         sed -i -e 's/"world_version": "[[:digit:]]\+.[[:digit:]]\+.[[:digit:]]\+"/"world_version": "${{ inputs.apworld_version }}"/' archipelago.json
         git add archipelago.json
