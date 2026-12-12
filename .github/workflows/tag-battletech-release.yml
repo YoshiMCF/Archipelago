@@ -25,4 +25,4 @@ jobs:
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       run: |
         git tag -f "${{ inputs.apworld_version }}"
-        git push origin "${{ inputs.apworld_version }}"
+        git push -f origin "${{ inputs.apworld_version }}"
