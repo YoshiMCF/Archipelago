@@ -1,10 +1,12 @@
-name: Lint BattleTechArchipelago on push
-run-name: Lint branch ${{ github.ref }} started by ${{ github.actor }}
+name: Lint and package BattleTechArchipelago on push
+run-name: Lint and package branch ${{ github.ref }} started by ${{ github.actor }}
 on: [push]
 jobs:
-  lint:
+  package:
     # See build.yml
     runs-on: ubuntu-22.04
+    env:
+      APWORLD_OUTPUT_DIR: ${{ github.workspace }}/build/apworlds
     steps:
     - uses: actions/checkout@v7
     - name: Install dependencies
@@ -14,13 +16,15 @@ jobs:
         sudo apt -y install python3-gi libgirepository1.0-dev
     - uses: actions/setup-python@v7
       with:
-        python-version: '3.11'
+        python-version: '3.13'
         cache: 'pip'
     - name: Install python dependencies
       run: |
         pip install -r requirements.txt
         pip install mypy
         pip install pylint
+        # from unittests.yaml
+        python ModuleUpdate.py --yes --force --append "WebHostLib/requirements.txt"
     - name: mypy
       run: |
         mypy --version
@@ -29,3 +33,12 @@ jobs:
       run: |
         pylint --version
         pylint --recursive y worlds/battletech
+    - name: Create APWorld
+      run: |
+        python Launcher.py "Build APWorlds" -- "BATTLETECH"
+        ls ${{ env.APWORLD_OUTPUT_DIR }}
+    - uses: actions/upload-artifact@v7
+      with:
+        path: ${{ env.APWORLD_OUTPUT_DIR }}/battletech.apworld
+        if-no-files-found: error
+        archive: false
