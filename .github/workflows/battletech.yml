@@ -37,7 +37,7 @@ jobs:
       run: |
         python Launcher.py "Build APWorlds" -- "BATTLETECH"
         ls $APWORLD_OUTPUT_DIR
-        mv battletech.apworld battletech_$GITHUB_SHA.apworld
+        mv $APWORLD_OUTPUT_DIR/battletech.apworld $APWORLD_OUTPUT_DIR/battletech_$GITHUB_SHA.apworld
     - uses: actions/upload-artifact@v7
       with:
         path: ${{ env.APWORLD_OUTPUT_DIR }}/battletech_${{ github.sha }}.apworld
