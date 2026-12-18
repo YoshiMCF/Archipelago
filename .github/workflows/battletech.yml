@@ -36,9 +36,10 @@ jobs:
     - name: Create APWorld
       run: |
         python Launcher.py "Build APWorlds" -- "BATTLETECH"
-        ls ${{ env.APWORLD_OUTPUT_DIR }}
+        ls $APWORLD_OUTPUT_DIR
+        mv battletech.apworld battletech_$GITHUB_SHA.apworld
     - uses: actions/upload-artifact@v7
       with:
-        path: ${{ env.APWORLD_OUTPUT_DIR }}/battletech.apworld
+        path: ${{ env.APWORLD_OUTPUT_DIR }}/battletech_${{ github.sha }}.apworld
         if-no-files-found: error
         archive: false
