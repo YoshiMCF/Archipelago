@@ -3,14 +3,20 @@ run-name: Lint branch ${{ github.ref }} started by ${{ github.actor }}
 on: [push]
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    # See build.yml
+    runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v7
+    - name: Install dependencies
+      run: |
+        sudo apt update
+        sudo apt -y install build-essential p7zip xz-utils wget libglib2.0-0 libcairo2-dev
+        sudo apt -y install python3-gi libgirepository1.0-dev
     - uses: actions/setup-python@v7
       with:
         python-version: '3.11'
         cache: 'pip'
-    - name: Install dependencies
+    - name: Install python dependencies
       run: |
         pip install -r requirements.txt
         pip install mypy
