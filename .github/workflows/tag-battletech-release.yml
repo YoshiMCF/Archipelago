@@ -29,7 +29,7 @@ jobs:
       run: |
         sed -i -e 's/"world_version": "[[:digit:]]\+.[[:digit:]]\+.[[:digit:]]\+"/"world_version": "${{ inputs.apworld_version }}"/' archipelago.json
         git add archipelago.json
-        git commit -m "Updated archipelago.json to ${{ inputs.apworld_version }}"
+        git commit --allow-empty -m "Updated archipelago.json to ${{ inputs.apworld_version }}"
         git push origin
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       run: |
