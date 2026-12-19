@@ -1,5 +1,5 @@
 name: Lint and package BattleTechArchipelago on push
-run-name: Lint and package branch ${{ github.ref }} started by ${{ github.actor }}
+run-name: Lint and package ${{ github.ref }}
 on: [push]
 jobs:
   package:
