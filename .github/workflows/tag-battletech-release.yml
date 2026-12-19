@@ -21,9 +21,13 @@ jobs:
       with:
         ref: ${{ inputs.apworld_ref }}
     - name: Set up credentials
+      env:
+        USERNAME: ${{ github.actor }}
+        PASSWORD: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       run: |
         git config user.email "git@github.com"
-        git config user.name "${{ github.actor }}"
+        git config user.name "$USERNAME"
+        git config user.password "$PASSWORD"
     - name: Update archipelago.json
       working-directory: ${{ github.workspace }}/worlds/battletech
       run: |
