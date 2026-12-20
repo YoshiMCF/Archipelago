@@ -1,8 +1,8 @@
 from __future__ import annotations
 import csv
-import locale
-from pathlib import Path
+from importlib.resources import files
 from . import constants
+from .. import data
 
 class BattleTechRegionDatum:
     """
@@ -29,8 +29,8 @@ region_data: list[BattleTechRegionDatum] = []
 def init_regions() -> None:
     region_names = set()
 
-    path = Path(__file__).parent.joinpath("regions.csv")
-    with open(path, encoding=locale.getencoding()) as regions_file:
+    path = files(data).joinpath("regions.csv")
+    with path.open() as regions_file:
         region_reader = csv.DictReader(regions_file)
         for region_row in region_reader:
             if not region_row["region_name"]:

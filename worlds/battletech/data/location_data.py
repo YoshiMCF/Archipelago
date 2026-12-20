@@ -1,11 +1,11 @@
 from __future__ import annotations
 import csv
 import enum
-import locale
-from pathlib import Path
+from importlib.resources import files
 from .utils import parse_int, empty_str_to_none
 from .region_data import region_data
 from . import constants
+from .. import data
 
 class BattleTechStaticLocationType(enum.Enum):
     """
@@ -143,8 +143,8 @@ def init_locations() -> None:
     location_names: set[str] = set()
     region_names: set[str] = set(map(lambda r: r.region_name, region_data))
 
-    static_path = Path(__file__).parent.joinpath("static_locations.csv")
-    with open(static_path, encoding=locale.getencoding()) as static_locations_file:
+    static_path = files(data).joinpath("static_locations.csv")
+    with static_path.open() as static_locations_file:
         location_reader = csv.DictReader(static_locations_file)
         for location_row in location_reader:
             if not location_row["location_id"]:
@@ -167,8 +167,8 @@ def init_locations() -> None:
             static_location_data.append(static_location)
     static_location_data.sort(key=lambda loc: loc.location_id)
 
-    dynamic_path = Path(__file__).parent.joinpath("dynamic_locations.csv")
-    with open(dynamic_path, encoding=locale.getencoding()) as dynamic_locations_file:
+    dynamic_path = files(data).joinpath("dynamic_locations.csv")
+    with dynamic_path.open() as dynamic_locations_file:
         location_reader = csv.DictReader(dynamic_locations_file)
         for location_row in location_reader:
             if not location_row["location_id"]:
