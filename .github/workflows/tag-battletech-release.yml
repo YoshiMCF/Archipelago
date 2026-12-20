@@ -20,25 +20,22 @@ jobs:
       uses: actions/checkout@v7
       with:
         ref: ${{ inputs.apworld_ref }}
-        token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+        token: ${{ secrets.PERSONAL_ACCESS_TOKEN }} # PAT with permission "Contents: read and write"
     - name: Set up credentials
-      env: # https://github.com/actions/checkout#push-a-commit-using-the-built-in-token
+      env: # email format: https://github.com/actions/checkout#push-a-commit-using-the-built-in-token
         USERNAME: ${{ github.actor }}
         EMAIL: ${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com
-        #PASSWORD: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       run: |
-        git config user.email "git@github.com"
+        git config user.email "$EMAIL"
         git config user.name "$USERNAME"
-        #git config user.password "$PASSWORD"
     - name: Update archipelago.json
       working-directory: ${{ github.workspace }}/worlds/battletech
       run: |
-        sed -i -e 's/"world_version": "[[:digit:]]\+.[[:digit:]]\+.[[:digit:]]\+"/"world_version": "${{ inputs.apworld_version }}"/' archipelago.json
+        sed -i -e 's/"world_version": ".*"/"world_version": "${{ inputs.apworld_version }}"/' archipelago.json
         cat archipelago.json
         git add archipelago.json
     - name: Tag APWorld ${{ inputs.apworld_ref}} ${{ inputs.apworld_version }}
       run: |
-        git tag -f "${{ inputs.apworld_version }}"
         git commit --allow-empty -m "Updated archipelago.json to ${{ inputs.apworld_version }}"
-        git push -f origin
-        #git push -f origin "${{ inputs.apworld_version }}"
+        git tag -f "${{ inputs.apworld_version }}"
+        git push -f origin "${{ inputs.apworld_version }}" "${{ inputs.apworld_ref }}"
