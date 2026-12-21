@@ -74,7 +74,7 @@ class BattleTechWorld(World):
                 "shop_location_cost",
                 "pilot_xp_reward_amount",
                 "morale_reward_amount",
-                "high_spirits_reward_duration",
+                #"high_spirits_reward_duration",
                 "tech_points_reward_amount",
                 "med_points_reward_amount",
                 "xp_per_day_reward_amount",

@@ -32,7 +32,7 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 307,Misc equipment cache,filler,1,,,,,,
 ,,,,,,,,,
 400,Morale,useful,,1,2,10,3,,
-401,High spirits,filler,1,5,30,60,,,"days, for one pilot"
+,High spirits,filler,1,5,30,60,,,"days, for one pilot; not yet implemented"
 402,Tech points,useful,,1,3,5,7,,
 403,Mech bays,useful,,,,,2,,
 404,Med points,useful,,1,2,5,5,,
@@ -41,9 +41,9 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 407,Training module max XP,filler,1,10000,50000,100000,,,
 408,Recreation room,useful,,,,,8,,
 409,Argo drive speed,useful,,10,20,50,4,,
-410,Black market access,useful,,,,,3,,Disable normal black market access event. Disable chance to lose access. Additional copies add a discount.
-411,Shop discount,useful,,,,,5,,
-412,AP shop discount,useful,,,,,5,,
+,Black market access,useful,,,,,3,,Disable normal black market access event. Disable chance to lose access. Additional copies add a discount. Not yet implemented
+,Shop discount,useful,,,,,5,,not yet implemented
+,AP shop discount,useful,,,,,5,,not yet implemented
 ,,,,,,,,,
 500,Jump jets,progression,,0,0,1,1,basic_ability,
 501,Precision shot,progression,,0,1,1,4,basic_ability,Additional copies reduce cost
@@ -59,6 +59,6 @@ item_id,item_name,item_classification,filler_weight,min_option_value,default_opt
 ,,,,,,,,,
 600,Cover damage reduction,useful,,,,,3,,
 601,Guarded damage reduction,useful,,,,,3,,
-602,Resolve per kill,useful,,,,,3,,
+,Resolve per kill,useful,,,,,3,,not yet implemented
 603,Ammo bin capacity,useful,,,,,4,,
-,CASE,useful,,,,,,,TODO case per location?
+,CASE,useful,,,,,,,TODO case per location? Not yet implemented

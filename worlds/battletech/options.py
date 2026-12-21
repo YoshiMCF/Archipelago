@@ -160,13 +160,14 @@ class MoraleRewardAmount(Range):
     default = morale_item.default
 
 
-high_spirits_item = BattleTechItemRangeInfo(constants.HIGH_SPIRITS_ITEM_ID)
-class HighSpiritsRewardDuration(Range):
-    """How long to award High Spirits to a pilot when that item is awarded"""
-    display_name = "High Spirits Reward Duration"
-    range_start = high_spirits_item.range_start
-    range_end = high_spirits_item.range_end
-    default = high_spirits_item.default
+# Not yet implemented
+#high_spirits_item = BattleTechItemRangeInfo(constants.HIGH_SPIRITS_ITEM_ID)
+#class HighSpiritsRewardDuration(Range):
+#    """How long to award High Spirits to a pilot when that item is awarded"""
+#    display_name = "High Spirits Reward Duration"
+#    range_start = high_spirits_item.range_start
+#    range_end = high_spirits_item.range_end
+#    default = high_spirits_item.default
 
 
 tech_points_item = BattleTechItemRangeInfo(constants.TECH_POINTS_ITEM_ID)
@@ -320,7 +321,7 @@ class BattleTechOptions(PerGameCommonOptions):
     shop_location_cost: ShopLocationCost
     pilot_xp_reward_amount: PilotXPRewardAmount
     morale_reward_amount: MoraleRewardAmount
-    high_spirits_reward_duration: HighSpiritsRewardDuration
+#    high_spirits_reward_duration: HighSpiritsRewardDuration
     tech_points_reward_amount: TechPointsRewardAmount
     med_points_reward_amount: MedPointsRewardAmount
     xp_per_day_reward_amount: XPPerDayRewardAmount
@@ -350,7 +351,8 @@ option_groups: list[OptionGroup] = [
     ),
     OptionGroup(
         "Rewards",
-        [CashRewardAmount, ShopLocationCost, PilotXPRewardAmount, MoraleRewardAmount, HighSpiritsRewardDuration, \
+        [CashRewardAmount, ShopLocationCost, PilotXPRewardAmount, MoraleRewardAmount, \
+                #HighSpiritsRewardDuration, \
                 TechPointsRewardAmount, MedPointsRewardAmount, XPPerDayRewardAmount, XPCapRewardAmount, \
                 ArgoDriveSpeedMultiplier]
     ),

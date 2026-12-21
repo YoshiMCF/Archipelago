@@ -1,5 +1,5 @@
 location_id,location_name,location_type,region,count,notes
-1000,Salvage,salvage,Start,25,
+1000,Salvage,salvage,Start,35,TODO reduce when optional objectives are implemented. Add or subtract depending on how many locations are needed.
 ,Shop: Start,shop,Start,0,No one specific planet
 1100,Shop: Weldry,shop,Weldry,3,
 1200,Shop: Panzyr,shop,Panzyr,3,
@@ -11,7 +11,7 @@ location_id,location_name,location_type,region,count,notes
 1600,Shop: Tyrlon,shop,Tyrlon,3,
 ,Shop: Lyris,shop,Lyris,0,Lyris is part of Coromodir
 1700,Shop: Coromodir,shop,Coromodir,3,
-1800,Optional objectives,objectives,Start,3,
+,Optional objectives,objectives,Start,3,not yet implemented
 1900,Ambush Convoy,contract,,2,
 2000,Assassinate,contract,,2,
 2100,Capture Base,contract,,2,
